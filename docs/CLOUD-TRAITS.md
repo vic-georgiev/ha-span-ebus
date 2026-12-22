@@ -186,7 +186,7 @@ panel sample's field 2 is the feed-through power and current, which the app show
 
 ### Frame Time and Resolution
 
-Measured 2026-12-22 on a MAIN 40 (r202645) and the MAIN 16 it feeds (r202639): one hour of frames recorded beside both panels' local MQTT streams.
+Measured 2026-12-22 on a MAIN 40 and the MAIN 16 it feeds, both on r202645: one hour of frames recorded beside both panels' local MQTT streams.
 
 **`#16.3.2.1` `epoch_millis` is the panel's measurement time (strong).** One-second frames are labelled exactly 1,000 ms apart, on whole seconds, with
 none missing, even when they arrive over 20 s late. Labels are about 2.2 s older than Ably's own timestamp, so they are not Ably's. Seven load switches
