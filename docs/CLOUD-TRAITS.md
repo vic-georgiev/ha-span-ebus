@@ -184,6 +184,30 @@ Decoded by `cloud_telemetry.py`; field layout in `CLOUD-PROTO.md`. Each sample i
 circuits. Non-circuit instances: the main feed is the lowest-numbered lugs instance (2), and a MAIN 40 also reports its feed-through lugs (41). The
 panel sample's field 2 is the feed-through power and current, which the app shows as "Feed-thru lugs".
 
+### Frame Time and Resolution
+
+Measured 2026-12-22 on a MAIN 40 (r202645) and the MAIN 16 it feeds (r202639): one hour of frames recorded beside both panels' local MQTT streams.
+
+**`#16.3.2.1` `epoch_millis` is the panel's measurement time (strong).** One-second frames are labelled exactly 1,000 ms apart, on whole seconds, with
+none missing, even when they arrive over 20 s late. Labels are about 2.2 s older than Ably's own timestamp, so they are not Ably's. Seven load switches
+seen by both panels' main meters fell 90 to 102 ms apart, and five of eight clean comparisons with a hand-pressed key agreed within 0.03 s. The label is the start of the window.
+
+**Equal labels are not always the same instant (strong).** Circuits are labelled one second later than their own panel's main meter: every window on the
+MAIN 16, and on the MAIN 40 wherever its loads changed enough to tell. The MAIN 40's feed-through also ran about a second behind the MAIN 16's main meter
+for most of a ten-minute recording, and level with it for the next 50 minutes. The cause is unknown.
+
+**`#16.3.3.4` is the resolution (strong; code 6 seen once per panel).** Skip every code but 2 when reading live power: the others are averages of a window that has passed.
+
+| Code | Window | Field 7 of a two-pole reading, combined | Arrives after its label |
+| ---- | ------ | --------------------------------------- | ----------------------- |
+| 2    | 1 s    | absent                                  | about 2.2 s             |
+| 3    | 1 min  | about 59,000                            | 65 to 75 s              |
+| 5    | 15 min | 840,000                                 | about 930 s             |
+| 6    | 1 h    | 2,700,000                               | about 3,650 s           |
+
+**Field 7 is elapsed milliseconds (strong; its name is not confirmed).** It equals the time from the first to the last sample when each window is built
+from the next finer one: 60 seconds, 15 minutes, 4 quarter hours. One-second frames have no elapsed or interval field.
+
 Site flows: `grid` is positive while importing. Solar and battery signs are not yet checked against a site that has them running.
 
 ## Energy History
